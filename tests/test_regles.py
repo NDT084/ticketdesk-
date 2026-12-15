@@ -107,7 +107,13 @@ class TestEstEnRetard(unittest.TestCase):
     def test_une_seconde_apres_echeance(self):
         maintenant = self.OUVERT + timedelta(hours=2, seconds=1)
         self.assertTrue(est_en_retard(self.OUVERT, maintenant, 4))
-
+    def test_basse_ouvert_depuis_quatre_jours(self):
+        # Régression · ticket #1042 : délai de 72 h, ouvert depuis 96 h
+        maintenant = self.OUVERT + timedelta(days=4)
+        self.assertTrue(
+            est_en_retard(self.OUVERT, maintenant, 1),
+            "Un ticket de priorité basse ouvert depuis 96 h doit être en retard",
+        )
 
 if __name__ == "__main__":
     unittest.main()
