@@ -95,6 +95,7 @@ class TestChangerStatut(unittest.TestCase):
 
 class TestEstEnRetard(unittest.TestCase):
     OUVERT = datetime(2026, 12, 15, 10, 0, 0)
+
     def test_avant_echeance(self):
         maintenant = self.OUVERT + timedelta(hours=1, minutes=59)
         self.assertFalse(est_en_retard(self.OUVERT, maintenant, 4))
