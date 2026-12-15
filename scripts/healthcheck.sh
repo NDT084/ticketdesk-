@@ -24,10 +24,10 @@ echo "== TicketDesk · contrôle de santé de $(hostname) =="
 
 # 1. Outils indispensables
 verifier_commande git
-verifier_commande python
+verifier_commande python3
 
 # 2. Version de Python : 3.10 minimum
-if command -v python > /dev/null 2>&1; then
+if command -v python3 > /dev/null 2>&1; then
   version=$(python3 -V 2>&1 | cut -d' ' -f2)
   if python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then
     ok "Python $version (3.10 minimum)"
