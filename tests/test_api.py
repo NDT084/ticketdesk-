@@ -61,6 +61,36 @@ class TestApi(unittest.TestCase):
         self.assertEqual(code, 400)
         self.assertIn("titre", corps["erreur"])
         self.assertEqual(api.TICKETS, [])
+    def test_corps_invalide(self):
+        for corps in (b"pas du json", b"[1, 2]"):
+            with self.subTest(corps=corps):
+                code, reponse = self.appeler("POST", "/tickets", corps)
+                self.assertEqual(code, 400)
+                self.assertIn("erreur", reponse)
+
+    def test_routes_inconnues(self):
+        cas = (("GET", "/inconnue", None), ("POST", "/health", b"{}"))
+        for methode, chemin, corps in cas:
+            with self.subTest(methode=methode, chemin=chemin):
+                code, reponse = self.appeler(methode, chemin, corps)
+                self.assertEqual(code, 404)
+                self.assertEqual(reponse, {"erreur": "Route inconnue"})
+
+
+    def test_corps_invalide(self):
+        for corps in (b"pas du json", b"[1, 2]"):
+            with self.subTest(corps=corps):
+                code, reponse = self.appeler("POST", "/tickets", corps)
+                self.assertEqual(code, 400)
+                self.assertIn("erreur", reponse)
+
+    def test_routes_inconnues(self):
+        cas = (("GET", "/inconnue", None), ("POST", "/health", b"{}"))
+        for methode, chemin, corps in cas:
+            with self.subTest(methode=methode, chemin=chemin):
+                code, reponse = self.appeler(methode, chemin, corps)
+                self.assertEqual(code, 404)
+                self.assertEqual(reponse, {"erreur": "Route inconnue"})
 
 
 if __name__ == "__main__":
