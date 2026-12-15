@@ -1,5 +1,7 @@
 """TicketDesk : règles métier des tickets (données fictives)."""
 
+from datetime import timedelta
+
 PRIORITES = {"basse": 1, "normale": 2, "haute": 3, "critique": 4}
 
 # Délai de résolution maximal, en heures, par niveau de priorité (SLA)
@@ -59,5 +61,4 @@ def changer_statut(ticket, nouveau):
 
 def est_en_retard(ouvert_le, maintenant, niveau):
     """Indique si le délai de résolution est dépassé (strictement)."""
-    ecoule = maintenant - ouvert_le
-    return ecoule.seconds > DELAIS_HEURES[niveau] * 3600
+    return maintenant - ouvert_le > timedelta(hours=DELAIS_HEURES[niveau])
