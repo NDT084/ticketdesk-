@@ -43,6 +43,16 @@ class TestValiderTitre(unittest.TestCase):
                 with self.assertRaises(TypeError):
                     valider_titre(valeur)
 
+    def test_limites_litterales_de_la_specification(self):
+        # Valeurs écrites en dur, tirées du README : 5 à 80 caractères
+        for longueur in (5, 80):
+            with self.subTest(acceptee=longueur):
+                self.assertEqual(len(valider_titre("a" * longueur)), longueur)
+        for longueur in (4, 81):
+            with self.subTest(refusee=longueur):
+                with self.assertRaises(ValueError):
+                    valider_titre("a" * longueur)
+
 
 class TestCreerTicket(unittest.TestCase):
     def setUp(self):
@@ -91,6 +101,25 @@ class TestChangerStatut(unittest.TestCase):
             with self.subTest(depart=ticket["statut"], arrivee=nouveau):
                 with self.assertRaisesRegex(ValueError, "Transition interdite"):
                     changer_statut(ticket, nouveau)
+
+    def test_table_complete_des_transitions(self):
+        # Table écrite en dur d'après le README, sans importer TRANSITIONS
+        autorisees = {
+            "ouvert": {"en_cours", "ferme"},
+            "en_cours": {"ouvert", "resolu"},
+            "resolu": {"en_cours", "ferme"},
+            "ferme": set(),
+        }
+        arrivees = ["ouvert", "en_cours", "resolu", "ferme", "inconnu"]
+        for depart, permises in autorisees.items():
+            for arrivee in arrivees:
+                with self.subTest(depart=depart, arrivee=arrivee):
+                    ticket = {**self.ticket, "statut": depart}
+                    if arrivee in permises:
+                        self.assertEqual(changer_statut(ticket, arrivee)["statut"], arrivee)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Transition interdite"):
+                            changer_statut(ticket, arrivee)
 
 
 class TestEstEnRetard(unittest.TestCase):
