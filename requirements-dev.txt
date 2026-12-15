@@ -1,0 +1,3 @@
+# Outils de développement — versions figées pour des résultats reproductibles
+ruff==0.17.6
+coverage[toml]==7.18.0
