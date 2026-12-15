@@ -31,6 +31,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if self.path != "/tickets":
+            # On vide le corps avant de répondre : sinon la connexion est coupée
+            # avec des octets non lus, et certains clients (Windows) voient un reset.
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
             self.repondre(404, {"erreur": "Route inconnue"})
             return
         try:
