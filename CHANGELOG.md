@@ -15,11 +15,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versions : 
 
 ### Corrigé
 - `est_en_retard` ignorait les jours écoulés (#1042)
+- L'API lisait mal le corps d'une requête sur une route inconnue (reset de connexion sous Windows)
 
 ## [0.1.0] — 2026-12-01
 
 ### Ajouté
 - Priorités des tickets, tests et CI
 - Script `healthcheck.sh`
-
-- L'API lisait mal le corps d'une requête sur une route inconnue (reset de connexion sous Windows)
